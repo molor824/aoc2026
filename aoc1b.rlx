@@ -1,0 +1,51 @@
+let input = "bbgorbobbobvbbrgrvrroovoovvgggooovbogboobvoogroorrvbgborgrorroogboobvoboroovrobbovgbovrborooroboorobgoorrbbvoobboogrrvbrgbvoboogbvbvrboroogovrgggrorgbooogboogrrovooovbbogvorbgobgrvggbogbvorvvgbbboborbbgovroogoogoorgoovgbgbvrorrorbovrogrgvrrooogoooggvoovovborgogroboorbbgggrooroorrorbgobrbrgbbogbrbogrrorgrvrroovvbbobgbogoorggborooooogbgvrbobbooovrgrbvrorgovbovbgbvggrogrrbgovvrgbovorvgbgovoooogrobggbrvgrrgrobgorbrvoogrogooboobrrgobbrbgoorvbrogvbgrbbbbgbobgbbgovbvogorbbboobvvvooobrogvgovvboggrrvborobrbrgrrrrgrrggobgbobbggroorogoobrbbrbobbbbggrgorooggrgroorobbrgvrorbbbbovbrgrbroogoobobbboggvobrrobrovgvrbvgroorgbgogovrorbvvbobbbobvggrrborgbrvovvvgvorbobgboobbbbgoorboggrobrbrggvgrbvbgbvvrggobvoororobgbvrgbgbbooooobbooborrogggorovgbbobgbbvrggovogobboobgrrrbbgborbbrvgrbbvvvbgbrvooooororobobvgrovogvrvogoogbvoobrgrovboobrbgovboboboobgbvvoorbogbggbbvrovrgggovrbovogggovbggboobbbgggrobobgobbvoorborbooogvbvvgbgrogrrrbobggvvgoorrvrooobroboroorobgbogrgorbgvbgogogvboooobrrrrogrggrvrbovobogbvoboogovbbrobobbggv"
+
+let sequence = [*"roygbv"]
+let seqLen = len(sequence)
+let seqLut = {}
+let distance = 0
+
+let inputLen = len(input)
+let arrangedInput = [*input]
+let arrangedCount = 0
+let sortIdx = 0
+while arrangedCount < inputLen do
+    let s = sequence[sortIdx]
+
+    for i in range(arrangedCount, inputLen) do
+        if arrangedInput[i] == s then
+            let tmp = arrangedInput[i]
+            arrangedInput[i] = arrangedInput[arrangedCount]
+            arrangedInput[arrangedCount] = tmp
+            arrangedCount = arrangedCount + 1
+        end
+    end
+
+    sortIdx = sortIdx - 1
+    if sortIdx < 0 then sortIdx = sortIdx + seqLen end
+    if sortIdx == 0 then break end
+end
+
+for i in arrangedInput do
+    let seq = sequence[distance % seqLen]
+    let lutKey = seq + i
+    if seqLut[lutKey] == nil then
+        let hopStart = distance % seqLen
+        let hopDistance = seqLen
+        while hopDistance > 0 do
+            if i == sequence[(hopStart + hopDistance) % seqLen] then
+                break
+            end
+            hopDistance = hopDistance - 1
+        end
+        if hopDistance == 0 then
+            println("invalid input!")
+            panic()
+        end
+        seqLut[lutKey] = hopDistance
+    end
+    distance = distance + seqLut[lutKey]
+end
+
+println(distance)
+println(seqLut)

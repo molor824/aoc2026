@@ -1,0 +1,29 @@
+let input = "bbgorbobbobvbbrgrvrroovoovvgggooovbogboobvoogroorrvbgborgrorroogboobvoboroovrobbovgbovrborooroboorobgoorrbbvoobboogrrvbrgbvoboogbvbvrboroogovrgggrorgbooogboogrrovooovbbogvorbgobgrvggbogbvorvvgbbboborbbgovroogoogoorgoovgbgbvrorrorbovrogrgvrrooogoooggvoovovborgogroboorbbgggrooroorrorbgobrbrgbbogbrbogrrorgrvrroovvbbobgbogoorggborooooogbgvrbobbooovrgrbvrorgovbovbgbvggrogrrbgovvrgbovorvgbgovoooogrobggbrvgrrgrobgorbrvoogrogooboobrrgobbrbgoorvbrogvbgrbbbbgbobgbbgovbvogorbbboobvvvooobrogvgovvboggrrvborobrbrgrrrrgrrggobgbobbggroorogoobrbbrbobbbbggrgorooggrgroorobbrgvrorbbbbovbrgrbroogoobobbboggvobrrobrovgvrbvgroorgbgogovrorbvvbobbbobvggrrborgbrvovvvgvorbobgboobbbbgoorboggrobrbrggvgrbvbgbvvrggobvoororobgbvrgbgbbooooobbooborrogggorovgbbobgbbvrggovogobboobgrrrbbgborbbrvgrbbvvvbgbrvooooororobobvgrovogvrvogoogbvoobrgrovboobrbgovboboboobgbvvoorbogbggbbvrovrgggovrbovogggovbggboobbbgggrobobgobbvoorborbooogvbvvgbgrogrrrbobggvvgoorrvrooobroboroorobgbogrgorbgvbgogogvboooobrrrrogrggrvrbovobogbvoboogovbbrobobbggv"
+
+let sequence = [*"roygbv"]
+let seqLen = len(sequence)
+let seqLut = {}
+let distance = 0
+
+for i in input do
+    let seq = sequence[distance % seqLen]
+    let lutKey = seq + i
+    if seqLut[lutKey] == nil then
+        let hopStart = distance % seqLen
+        let hopDistance = seqLen
+        while hopDistance > 0 do
+            if i == sequence[(hopStart + hopDistance) % seqLen] then
+                break
+            end
+            hopDistance = hopDistance - 1
+        end
+        if hopDistance == 0 then
+            println("invalid input!")
+            panic()
+        end
+        seqLut[lutKey] = hopDistance
+    end
+    distance = distance + seqLut[lutKey]
+end
+
+println(distance)
