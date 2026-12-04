@@ -20,8 +20,8 @@ int main() {
         char *pattern = malloc(len);
         size_t ilen = 1;
         for (; ilen < len; ilen++) {
-            memset(pattern, '?', ilen);
-            for (size_t i = 0; i < len; i++) {
+            memcpy(pattern, line, ilen);
+            for (size_t i = ilen; i < len; i++) {
                 size_t pattern_i = i % ilen;
                 if (pattern[pattern_i] == '?') pattern[pattern_i] = line[i];
                 else if (line[i] != '?' && pattern[pattern_i] != line[i]) goto outer_continue;

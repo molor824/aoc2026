@@ -5,34 +5,29 @@
 #include <stdbool.h>
 
 int main() {
-    FILE *input = fopen("input", "r");
+    FILE *input = fopen("input", "rb");
 
-    static char buffer[0x1000];
-    size_t full_cap = 0;
-    char *full = NULL;
-    size_t full_len = 0;
-    size_t read;
+    fseek(input, 0, SEEK_END);
+    size_t full_len = ftell(input);
+    fseek(input, 0, SEEK_SET);
+    char *full = malloc(full_len);
+    fread(full, 1, full_len, input);
 
-    while ((read = fread(buffer, 1, sizeof(buffer), input))) {
-        if (full_len + read > full_cap) {
-            full_cap *= 2;
-            if (full_cap < sizeof(buffer)) full_cap = sizeof(buffer);
-            full = realloc(full, full_cap);
+    size_t skip = 0;
+    for (size_t i = 0; i < full_len; i++) {
+        if (full[i] == '\n' || full[i] == '\r') {
+            skip++;
+            continue;
         }
-
-        for (size_t i = 0; i < read; i++) {
-            if (buffer[i] == '\n' || buffer[i] == '\r')
-                continue;
-            full[full_len] = buffer[i];
-            full_len++;
-        }
+        full[i - skip] = full[i];
     }
+    full_len -= skip;
 
     char *pattern = malloc(full_len);
     size_t ilen = 1;
     for (; ilen < full_len; ilen++) {
-        memset(pattern, '?', ilen);
-        for (size_t i = 0; i < full_len; i++) {
+        memcpy(pattern, full, ilen);
+        for (size_t i = ilen; i < full_len; i++) {
             size_t pattern_i = i % ilen;
             if (pattern[pattern_i] == '?') pattern[pattern_i] = full[i];
             else if (full[i] != '?' && pattern[pattern_i] != full[i]) goto outer_continue;
@@ -45,5 +40,6 @@ int main() {
     printf("%lu\n", ilen);
 
     free(pattern);
+    free(full);
     fclose(input);
 }
