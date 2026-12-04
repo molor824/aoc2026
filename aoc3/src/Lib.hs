@@ -23,27 +23,27 @@ countRotatedSquares src =
    in foldl (\c o -> scanRotatedSquares o 1 0 (cols, rows) m c) 0 trs
 
 scanSquares :: (Int, Int) -> Int -> (Int, Int) -> V.Vector Bool -> Int -> Int
-scanSquares origin len (cols, rows) m count
-  | len >= cols || len >= rows = count
+scanSquares (x, y) len (cols, rows) m count
+  | len + x >= cols || len + y >= rows = count
   | otherwise =
       scanSquares
-        origin
+        (x, y)
         (len + 1)
         (cols, rows)
         m
-        (if isSquare cols origin len m then count + 1 else count)
+        (if isSquare cols (x, y) len m then count + 1 else count)
 
 scanRotatedSquares :: (Int, Int) -> Int -> Int -> (Int, Int) -> V.Vector Bool -> Int -> Int
-scanRotatedSquares origin len rotate (cols, rows) m count
+scanRotatedSquares (x, y) len rotate (cols, rows) m count
   | len >= cols || len >= rows = count
   | otherwise =
       scanRotatedSquares
-        origin
+        (x, y)
         (if rotate >= len then len + 1 else len)
         (if rotate >= len then 0 else rotate + 1)
         (cols, rows)
         m
-        (if isRotatedSquare cols origin len rotate m then count + 1 else count)
+        (if isRotatedSquare cols (x, y) len rotate m then count + 1 else count)
 
 isRotatedSquare :: Int -> (Int, Int) -> Int -> Int -> V.Vector Bool -> Bool
 isRotatedSquare cols (x, y) len rotate m =
