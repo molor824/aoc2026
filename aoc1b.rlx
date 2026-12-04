@@ -48,4 +48,4 @@ for i in arrangedInput do
 end
 
 println(distance)
-println(seqLut)
+
