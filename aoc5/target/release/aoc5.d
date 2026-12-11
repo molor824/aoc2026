@@ -1,0 +1,1 @@
+/home/molor/projects/aoc2026/aoc5/target/release/aoc5: /home/molor/projects/aoc2026/aoc5/input /home/molor/projects/aoc2026/aoc5/src/main.rs /home/molor/projects/aoc2026/aoc5/src/p1.rs /home/molor/projects/aoc2026/aoc5/src/p2.rs
